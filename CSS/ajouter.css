@@ -1,0 +1,144 @@
+  :root {
+    --forest:#163A2B; --leaf:#2A7A4B;
+    --bg:#F6F6F3; --surface:#FFFFFF;
+    --mint:#E3F0E5;
+    --ok:#1F6B3D;
+    --crit-bg:#FBE3DC;
+    --crit:#A1361B;
+    --border:#D5DDD7; --muted:#55665C;
+    --shadow:0 1px 3px rgba(22,58,43,.08);
+}
+ 
+ 
+ * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    
+ }
+
+ body {
+    background-color: var(--bg);    
+    font-family: Inter, system-ui, sans-serif;
+  
+
+ }
+ main {
+   padding: 12px;
+
+ }
+
+  .heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: centre;
+    padding: 16px;
+    background-color: var(--surface);
+ }
+
+ .heading h3 a {
+   color: var(--forest);
+   font-size: 20px;
+ }
+
+ i {
+    padding: 10px;
+    background-color: var(--bg);
+    border-radius: 10px;
+    border: 1px solid var(--muted);
+    box-shadow: var(--shadow);
+ }
+
+ .imag {
+    width: 100%;
+    padding: 40px;
+    border: 1px dashed var(--leaf);
+    text-align: center;
+
+ }
+
+ .formulaire {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 5px;
+ }
+
+ input, select {
+    width: 100%;
+    border: 1px var(--muted) solid;
+    border-radius: 20px;
+    padding: 8px;
+    box-shadow: var(--shadow);
+
+ }
+
+ .btn {
+    display: grid;
+    grid-template-columns:  0fr 1fr;
+    gap: 10px;
+    padding: 10px;
+
+
+ }
+ .btn-engrgister {
+     border-radius: 12px;
+     padding: 10px;
+     border: none;
+     background-color: var(--ok);
+     color: var(--muted);
+     box-shadow: var(--shadow);
+     color: var(--bg);
+     
+ }
+
+ .btn-annuler{
+      border-radius: 12px;
+     padding: 15px;
+     border: none;
+     background-color: var(--surface);
+     color: var(--forest);
+     box-shadow: var(--shadow);
+
+ }
+label {
+    font-size: 13px;
+    color: var(--forest);
+}
+
+@media screen and (min-width:768px) {
+      .btn {
+        display: flex;
+        justify-content: right; 
+      }
+       .formulaire {
+        display: grid;
+        grid-template-columns: 1fr 1fr; 
+         background-color: var(--bg);
+         border-radius: 12px;
+         border: 1px solid var(--mint);
+         margin-top: 16px;
+      }
+     
+
+}
+
+
+
+@media screen and (min-width:1024px) {
+      .formulaire {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr; 
+        background-color: var(--bg);
+         border-radius: 12px;
+         border: 1px solid var(--mint);
+         margin-top: 16px;
+
+
+      }
+        .btn {
+        display: flex;
+        justify-content: right; 
+      }
+}
