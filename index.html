@@ -20,228 +20,256 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-
   </head>
   <body>
- 
-
     <header class="heading">
-  <h3>
-    <a href="index.html">
-      <i class="fa-solid fa-leaf"></i>
-      Inventaire
-    </a>
-  </h3>
+      <h3>
+        <a href="index.html">
+          <i class="fa-solid fa-leaf"></i>
+          Inventaire
+        </a>
+      </h3>
 
-  <span>
-    <i class="fa-solid fa-magnifying-glass"></i>
-  </span>
-</header>
-<a href="ajouter.html" class="btn-ajouter">
-  <i class="fa-solid fa-plus"></i>
-  Ajouter une plante
-</a>
+      <span>
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </span>
+    </header>
+
+    <a class="btn-ajouter">
+      <i class="fa-solid fa-plus"></i>
+      Ajouter une plante
+    </a>
 
     <main>
-
       <section class="statique">
-
         <article class="crad">
-         <p>Réf.</p> 
+          <p>Réf.</p>
           <strong>42</strong>
         </article>
 
         <article class="crad">
-        <p>Quantité</p>   
-          
-         <strong>1 380</strong> 
+          <p>Quantité</p>
+
+          <strong>1 380</strong>
         </article>
 
         <article class="crad">
-         <p>Valeur</p> 
-        
-        <strong>18 450 MAD</strong>  
-        </article>
+          <p>Valeur</p>
 
+          <strong>18 450 MAD</strong>
+        </article>
       </section>
 
-
       <section class="meteo-api">
-
         <div class="carte-meteo">
-          
-            <label class="inputrechrech" for="recherche">nom de ville</label>
-       
-            <input class="recherche" type="text" id="recherche" placeholder="rechreche par ville">
+          <label class="inputrechrech" for="recHerche">nom de ville</label>
 
-          </div>
-         
-       
+          <input
+            class="recherche"
+            type="search"
+            id="recHerche"
+            placeholder="rechreche par ville"
+            aria-label="Rechercher une plante"
+          />
+        </div>
 
         <div class="infromation">
-
           <p>22 * C <span> Nuageux </span></p>
           <p>Vent 14 km/h · Humidité 61 %</p>
           <span>Arrosage conseillé : léger </span>
         </div>
-
       </section>
 
-
-      
-       <section class="filters">
-
+      <section class="filters">
         <div class="search">
-        <label for="name">Name:</label>
-         <input name="name" type="text" id="recherche" placeholder="Rechrecher...">
+          <label for="recherche">Name:</label>
+          <input
+            name="name"
+            type="text"
+            id="recherche"
+            placeholder="Rechrecher..."
+          />
         </div>
 
-       <div lass="filter-group"> 
-       <label for="categorie">categorie :</label>
-      <select class="categorie" id="categorie" name="categorie">
-      <option value="">Toutes les catégories</option>
-      <option value="plante">Plante</option>
-      <option value="arbre">Arbre</option>
-    </select>
-      </div>
-
-
-       <div class="tri"> 
-        <label for="tri">trier par :</label>
-
-    <select class="tri" id="tri" name="tri">
-      <option value="">par defaut</option>
-      <option value="">par defaut</option>
-      <option value="prix-asc">prix croissanst</option>
-      <option value="prix-desc">prix dcroissanst</option>
-    </select>
+        <div lass="filter-group">
+          <label for="categorie">categorie :</label>
+          <select class="categorie" id="categorie" name="categorie">
+            <option value="">Toutes les catégories</option>
+            <option value="plante">Plante</option>
+            <option value="arbre">Arbre</option>
+          </select>
         </div>
 
-    </section>
-     
+        <div class="tri">
+          <label for="tri">trier par :</label>
 
-    <section id="countainer-cart" class="plant-card">
-         <article class="plant-card-item">
+          <select class="tri" id="tri" name="tri">
+            <option value="">par defaut</option>
+            <option value="">par defaut</option>
+            <option value="prix-asc">prix croissanst</option>
+            <option value="prix-desc">prix dcroissanst</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="countainer-cart" class="plant-card">
+        <!-- <article class="plant-card-item">
           <small>En stock</small>
-        <img src="images (1).jpg" alt="la nature">
+          
+          <img src="images (1).jpg" alt="la nature" />
    
-        <div>
-            
-        <div class="stock">
-             <strong>Lavande </strong>
+          <div>
+            <div class="stock">
+              <strong>Lavande </strong>
               <small>Mentha spicata</small>
-             
-        </div>
-           <div class="text"> 
-           <p>  Aromatique </p>
-           <p> Mi-ombre</p>
-          <p> 120 quantity </p> 
-          <strong>35 MAD</strong>
-        </div>
+            </div>
+            <div class="text">
+              <p>Aromatique</p>
+              <p>Mi-ombre</p>
+              <p>120 quantity</p>
+              <strong>35 MAD</strong>
+            </div>
 
-        <div class="btn">
-            <button class="btn-supprimer">
+            <div class="btn">
+              <button class="btn-supprimer">
                 <i class="fa-solid fa-pen-to-square"></i>
-                Supprimer</button>
-            <button class="btn-modfier">
-                 <i class="fa-solid fa-trash"></i>
-                Modifier</button>
-        </div>
-        </div>
+                Supprimer
+              </button>
+              <button class="btn-modfier">
+                <i class="fa-solid fa-trash"></i>
+                Modifier
+              </button>
+            </div>
+          </div>
         </article>
 
-         <article class="plant-card-item">
+        <article class="plant-card-item">
           <small>En stock</small>
-        <img src="images (1).jpg" alt="la nature">
-   
-        <div>
-            
-        <div class="stock">
-             <strong>Lavande </strong>
-              <small>Mentha spicata</small>
-             
-        </div>
-           <div class="text"> 
-           <p>  Aromatique </p>
-           <p> Mi-ombre</p>
-          <p> 120 quantity </p> 
-          <strong>35 MAD</strong>
-        </div>
+          <img src="images (1).jpg" alt="la nature" />
 
-        <div class="btn">
-            <button class="btn-supprimer">
+          <div>
+            <div class="stock">
+              <strong>Lavande </strong>
+              <small>Mentha spicata</small>
+            </div>
+            <div class="text">
+              <p>Aromatique</p>
+              <p>Mi-ombre</p>
+              <p>120 quantity</p>
+              <strong>35 MAD</strong>
+            </div>
+
+            <div class="btn">
+              <button class="btn-supprimer">
                 <i class="fa-solid fa-pen-to-square"></i>
-                Supprimer</button>
-            <button class="btn-modfier">
-                 <i class="fa-solid fa-trash"></i>
-                Modifier</button>
-        </div>
-        </div>
+                Supprimer
+              </button>
+              <button class="btn-modfier">
+                <i class="fa-solid fa-trash"></i>
+                Modifier
+              </button>
+            </div>
+          </div>
         </article>
 
-         <article class="plant-card-item">
+        <article class="plant-card-item">
           <small>En stock</small>
-        <img src="images (1).jpg" alt="la nature">
-   
-        <div>
-            
-        <div class="stock">
-             <strong>Lavande </strong>
-              <small>Mentha spicata</small>
-             
-        </div>
-           <div class="text"> 
-           <p>  Aromatique </p>
-           <p> Mi-ombre</p>
-          <p> 120 quantity </p> 
-          <strong>35 MAD</strong>
-        </div>
+          <img src="images (1).jpg" alt="la nature" />
 
-        <div class="btn">
-            <button class="btn-supprimer">
+          <div>
+            <div class="stock">
+              <strong>Lavande </strong>
+              <small>Mentha spicata</small>
+            </div>
+            <div class="text">
+              <p>Aromatique</p>
+              <p>Mi-ombre</p>
+              <p>120 quantity</p>
+              <strong>35 MAD</strong>
+            </div>
+
+            <div class="btn">
+              <button class="btn-supprimer">
                 <i class="fa-solid fa-pen-to-square"></i>
-                Supprimer</button>
-            <button class="btn-modfier">
-                 <i class="fa-solid fa-trash"></i>
-                Modifier</button>
-        </div>
-        </div>
+                Supprimer
+              </button>
+              <button class="btn-modfier">
+                <i class="fa-solid fa-trash"></i>
+                Modifier
+              </button>
+            </div>
+          </div>
         </article>
 
-         <article class="plant-card-item">
+        <article class="plant-card-item">
           <small>En stock</small>
-        <img src="images (1).jpg" alt="la nature">
-   
-        <div>
-            
-        <div class="stock">
-             <strong>Lavande </strong>
+          <img src="images (1).jpg" alt="la nature" />
+
+          <div>
+            <div class="stock">
+              <strong>Lavande </strong>
               <small>Mentha spicata</small>
-             
-        </div>
-           <div class="text"> 
-           <p>  Aromatique </p>
-           <p> Mi-ombre</p>
-          <p> 120 quantity </p> 
-          <strong>35 MAD</strong>
-        </div>
+            </div>
+            <div class="text">
+              <p>Aromatique</p>
+              <p>Mi-ombre</p>
+              <p>120 quantity</p>
+              <strong>35 MAD</strong>
+            </div>
 
-        <div class="btn">
-            <button class="btn-supprimer">
+            <div class="btn">
+              <button class="btn-supprimer">
                 <i class="fa-solid fa-pen-to-square"></i>
-                Supprimer</button>
-            <button class="btn-modfier">
-                 <i class="fa-solid fa-trash"></i>
-                Modifier</button>
-        </div>
-        </div>
-        </article>
+                Supprimer
+              </button>
+              <button class="btn-modfier">
+                <i class="fa-solid fa-trash"></i>
+                Modifier
+              </button>
+            </div>
+          </div>
+        </article> -->
+      </section>
 
+      <dialog id="my-dialog">
+        <form class="formulaite" id="formulaire-Ajouter" novalidate>
+          <h2>Ajouter une plante</h2>
 
+          <label for="nom">Nom de la plant</label>
+          <input type="text" id="nom" placeholder="Ex: Menthe Verte" required />
 
-    </section>
+          <label for="Catégorie">Catégorie</label>
+          <select name="Catégorie" id="Catégorie">
+            <option value=""></option>
+            <option value=""></option>
+            <option value=""></option>
+          </select>
 
+          <label for="quantite">Quantite *</label>
+          <input type="number" id="quantite" />
 
+          <label for="prix">Prix (MAD) *</label>
+          <input type="number" id="prix" />
+
+          <label for="exposition">Exposition</label>
+          <select name="Exposition" id="exposition">
+            <option value=""></option>
+            <option value=""></option>
+          </select>
+
+          <label for="image">Image URL</label>
+          <input
+            type="text"
+            id="image"
+            placeholder="https://example.com/image.jpg"
+          />  
+
+          <div class="btn">
+            <button type="button" class="btn-annuler">Annuler</button>
+            <button type="submit" class="btn-engrgister">Enregistrer</button>
+          </div>
+        </form>
+      </dialog>
     </main>
     <script src="./js/main.js"></script>
   </body>

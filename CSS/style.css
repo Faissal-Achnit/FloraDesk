@@ -156,8 +156,9 @@ select {
   margin-top: 16px;
 }
 .plant-card-item img {
+  object-fit: cover ;
   width: 100%;
-  border-radius: 10px;
+  height: 250px;
 }
 
 .stock {
@@ -176,6 +177,8 @@ select {
   border-radius: 13px;
   color: var(--ok);
   color: #1f6b3d;
+  overflow: hidden;
+
 }
 .text {
   line-height: 1.5;
@@ -273,9 +276,7 @@ select {
   border-radius: 50px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 
-  transition:
-    background-color 0.3s,
-    transform 0.2s;
+
 }
 
 .btn-ajouter:hover {
@@ -300,6 +301,11 @@ select {
     grid-template-columns: 1fr 1fr;
     gap: 5px;
   }
+  .meteo-api {
+    text-align: center;
+    margin: auto;
+    width: 50%;
+  }
 }
 
 @media screen and (min-width: 1024px) {
@@ -309,8 +315,8 @@ select {
     gap: 5px;
   }
   .meteo-api {
-    display: flex;
-    justify-content: space-between;
+    text-align: center;
+    margin: auto;
     width: 50%;
   }
   .statique {
@@ -323,13 +329,83 @@ select {
   }
 }
 
-small {
-    background-color: rgb(199, 235, 199);
-  padding: 5px;
-  border-radius: 13px;
-  color: var(--ok);
-  color: #1f6b3d;
+.stock-critique {
+    background-color: #FEE2E2;
+    color: #DC2626;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 800;
+    overflow: hidden;
+    position: relative;
+}
+
+.en-stock {
+    background-color: #DCFCE7;
+    color: #15803D;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 800;
+    overflow: hidden;
+   position: relative;
+
+}
+
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    margin: auto;
+    padding: 4px;
+}
+
+
+dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: none;
+    border-radius: 12px;
+    padding: 50px;
+    box-shadow: var(--shadow);
+    background-color: var(--bg);
 }
 
 
 
+dialog input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  border: #1f6b3d 1px solid;
+}
+
+dialog .btn {
+
+  display: grid;
+  grid-template-columns: 0fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+
+}
+
+dialog .btn-annuler {
+  border-radius: 12px;
+background-color: #39ac7c;
+ color: var(--bg);
+padding: 10px;
+border: solid 1px var(--leaf);
+}
+
+
+dialog .btn-engrgister {
+  border-radius: 12px;
+background-color: #397aac;
+color: var(--bg);
+padding: 10px;
+border: solid 1px var(--leaf);
+}
