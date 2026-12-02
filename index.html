@@ -232,43 +232,72 @@
       </section>
 
       <dialog id="my-dialog">
+        <div class="warrap">
         <form class="formulaite" id="formulaire-Ajouter" novalidate>
           <h2>Ajouter une plante</h2>
 
-          <label for="nom">Nom de la plant</label>
-          <input type="text" id="nom" placeholder="Ex: Menthe Verte" required />
+          <div>
+            <label for="nom">Nom de la plant</label>
+            <input
+              type="text"
+              id="nom"
+              placeholder="Ex: Menthe Verte"
+              required
+            />
+            <span class="erreur" id="erreur-nom"></span>
+          </div>
 
-          <label for="Catégorie">Catégorie</label>
-          <select name="Catégorie" id="Catégorie">
-            <option value=""></option>
-            <option value=""></option>
-            <option value=""></option>
-          </select>
+          <div>
+            <label for="Catégorie">Catégorie</label>
+            <select name="Catégorie" id="Catégorie">
+              <option value=""></option>
+              <option value=""></option>
+              <option value=""></option>
+            </select>
+            <span class="erreur" id="erreur-catigorie"></span>
+          </div>
 
-          <label for="quantite">Quantite *</label>
-          <input type="number" id="quantite" />
+          <div>
+            <label for="quantite">Quantite *</label>
+            <input class="valide novalide" type="number" id="quantite" />
+            <span class="erreur" id="erreur-quentite"></span>
+          </div>
 
-          <label for="prix">Prix (MAD) *</label>
-          <input type="number" id="prix" />
+          <div>
+            <label for="prix">Prix (MAD) *</label>
+            <input type="number" id="prix" />
+            <span class="erreur" id="erreur-prix"></span>
+          </div>
 
-          <label for="exposition">Exposition</label>
-          <select name="Exposition" id="exposition">
-            <option value=""></option>
-            <option value=""></option>
-          </select>
+          <div>
+            <label for="exposition">Exposition</label>
+            <select name="Exposition" id="exposition">
+              <option value=""></option>
+              <option value=""></option>
+            </select>
+            <span class="erreur" id="erreur-exposition"></span>
+          </div>
 
-          <label for="image">Image URL</label>
-          <input
-            type="text"
-            id="image"
-            placeholder="https://example.com/image.jpg"
-          />  
+          <div>
+            <label for="image">Image URL</label>
+            <input
+              type="text"
+              id="image"
+              placeholder="https://example.com/image.jpg"
+            />
+            <span class="erreur" id="erreur-url"></span>
+          </div>
 
           <div class="btn">
+            <div>
             <button type="button" class="btn-annuler">Annuler</button>
+            </div>
+            <div>
             <button type="submit" class="btn-engrgister">Enregistrer</button>
+            </div>
           </div>
         </form>
+      </div>
       </dialog>
     </main>
     <script src="./js/main.js"></script>

@@ -8,6 +8,7 @@
       <link rel="preconnect" href="https://fonts.googleapis.com" />
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
 
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
@@ -38,16 +39,16 @@
 
       <section>
 
-         <form class="formulaire" novalidate>
+         <form class="formulaire" id="formulaire-Ajouter" novalidate>
               <div>
             <label for="name">Nom *</label>
-            <input type="text" required placeholder=""ex.Lavande id="name" name="name">
+            <input type="text" required placeholder="ex.Lavande"  id="name"  autocomplete="given-name">
             <small></small>
             </div>
 
             <div>
              <label for="select-categorie">Categorie *</label>    
-        <select name="select-categorie" id="select-categorie">
+          <select name="select-categorie" id="select-categorie">
               <option value="">--Please choose an option--</option>
               <option value="apple">Apple</option>
               <option value="banana" selected>Banana</option>
@@ -63,25 +64,27 @@
 
         <div>
            <label for="prix">Prix (MAD) *</label>
-           <input type="number" name="" id="">
+           <input type="number" name="prix" id="prix">
         </div>
      </div>
 
        <div>
-       <label for="">Seuil critique</label>
-       <input type="number" name="" id="">
+       <label for="soul">Seuil critique</label>
+       <input type="number" name="soul" id="soul">
        <small></small>
       </div>
 
        
          </form>
         <div class="btn">
-        <button type="submit" class="btn-annuler">Annuler</button>
+        <button type="button" class="btn-annuler">Annuler</button>
         <button type="submit" class="btn-engrgister">Enregistrer</button>
        </div>
       </section>
 
    </main>
+
+
     
 </body>
 </html>

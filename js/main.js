@@ -1,19 +1,294 @@
 let palnats = [];
-const conntainer = document.querySelector("#countainer-cart")
 
-async function recupererDonnee(){
+const myDialog = document.querySelector("#my-dialog");
 
-  const response = await fetch('./js/plants.json')
- 
-  const data = await response.json()
+const InputNeme = document.querySelector("#nom");
+const SelectCategorie = document.querySelector("#Catégorie");
+const InputQuantite = document.querySelector("#quantite");
+const inputPrix = document.querySelector("#prix");
+const Selectexposition = document.querySelector("#exposition");
+const inputImag = document.querySelector("#image");
+const formulaireAjouter = document.querySelector("#formulaire-Ajouter");
 
-  console.log(data);
-  
-   palnats = [...data.plants]
+const erreurNom = document.querySelector("#erreur-nom");
+const erreurCatigorie = document.querySelector("#erreur-catigorie");
+const erreurPrix = document.querySelector("#erreur-prix");
+const erreurExposition = document.querySelector("#erreur-exposition");
+const erreurQuentite = document.querySelector("#erreur-quentite");
+const erreurUrl = document.querySelector("#erreur-url");
 
-   console.log(palnats);
-   
-  
+// countainer of all carte de plantes
+const conntainerParents = document.querySelector("#countainer-cart");
+
+const btnAjouter = document.querySelector(".btn-ajouter");
+
+const btnAnnuler = document.querySelector(".btn-annuler");
+
+const wrapper = document.querySelector(".warrap");
+
+console.log(wrapper);
+
+btnAnnuler.addEventListener("click", () => {
+  erreurNom.textContent = "";
+  InputNeme.style.border = "";
+
+  erreurQuentite.textContent = "";
+  InputQuantite.style.border = "";
+
+  erreurPrix.textContent = "";
+  inputPrix.style.border = "";
+
+  erreurCatigorie.textContent = "";
+  erreurExposition.textContent = "";
+  erreurUrl.textContent = "";
+  erreurUrl.textContent = "";
+  inputImag.style.border = "";
+
+  closeLoginDialog();
+});
+
+function closeLoginDialog() {
+  myDialog.close();
+  formulaireAjouter.reset();
 }
 
-recupererDonnee()
+function showLoginDialog() {
+  myDialog.showModal();
+}
+
+btnAjouter.addEventListener("click", () => {
+  showLoginDialog();
+});
+
+async function recupererDonnee() {
+  const response = await fetch("./js/plants.json");
+
+  let data = await response.json();
+  console.log(data);
+
+  palnats = data.plants;
+
+  console.log(palnats);
+
+  quantite = 0;
+  palnats.forEach((plant) => {
+    quantite = quantite + plant.quantity;
+  });
+  console.log(quantite);
+
+  const totalQuantite = palnats.reduce((quantite, plant) => {
+    return quantite + plant.quantity;
+  }, 0);
+  console.log(totalQuantite);
+
+  AfficherLESCarts();
+}
+
+recupererDonnee();
+
+const AfficherLESCarts = () => {
+  conntainerParents.replaceChildren();
+
+  palnats.forEach((plante) => {
+    const conntainerCarte = document.createElement("article");
+    conntainerCarte.classList.add("plant-card-item");
+    conntainerCarte.dataset.id = plante.id;
+
+    const Dsipnible = document.createElement("small");
+
+    if (plante.quantity <= 5) {
+      Dsipnible.textContent = "stock critique";
+      Dsipnible.className = "stock-critique";
+    } else {
+      Dsipnible.textContent = "on stock";
+      Dsipnible.className = "en-stock";
+    }
+
+    const imag = document.createElement("img");
+
+    imag.src = plante.image;
+
+    const conntainer = document.createElement("div");
+
+    const div = document.createElement("div");
+    div.classList.add("stock");
+
+    const name = document.createElement("strong");
+    name.textContent = `Name : ${plante.name}`;
+
+    const scientificName = document.createElement("small");
+    scientificName.textContent = `Scientific Name : ${plante.scientificName}`;
+    scientificName.style.color = "color: #1f6b3d;"
+    scientificName.style.backgroundColor = "#ffff"
+    
+
+    const conntainerInforamtion = document.createElement("div");
+    conntainerInforamtion.classList.add("text");
+
+    const category = document.createElement("p");
+    category.textContent = `Category : ${plante.category}`;
+
+    const exposition = document.createElement("p");
+    exposition.textContent = plante.exposition;
+
+    const quantite = document.createElement("p");
+    quantite.textContent = `Quantity : ${plante.quantity}`;
+
+    const price = document.createElement("strong");
+    price.textContent = `Price : ${plante.price} HD`;
+
+    const countainerButton = document.createElement("div");
+    countainerButton.classList.add("btn");
+
+    const buttonSupprimer = document.createElement("button");
+    buttonSupprimer.classList.add("btn-supprimer");
+
+    const iconeSupprimer = document.createElement("i");
+    iconeSupprimer.classList.add("fa-solid", "fa-pen-to-square");
+    buttonSupprimer.textContent = "Supprimer";
+
+    const buttonMoudfier = document.createElement("button");
+    buttonMoudfier.classList.add("btn-modfier");
+
+    const iconeMoudfier = document.createElement("i");
+    iconeMoudfier.classList.add("fa-solid", "fa-trash");
+    buttonMoudfier.textContent = "Modifier";
+
+    conntainerCarte.append(Dsipnible, imag, conntainer);
+    div.append(name, scientificName);
+    conntainerInforamtion.append(category, exposition, quantite, price);
+    conntainer.append(div, conntainerInforamtion, countainerButton);
+    buttonMoudfier.append(iconeSupprimer);
+    buttonSupprimer.append(iconeMoudfier);
+    countainerButton.append(buttonMoudfier, buttonSupprimer);
+    conntainerParents.append(conntainerCarte);
+  });
+};
+
+const ajouterPlantes = () => {
+  const nom = InputNeme.value.trim().toLowerCase();
+  const categorire = SelectCategorie.value;
+  const quantite = InputQuantite.value;
+  const prix = inputPrix.value;
+  const exposition = Selectexposition.value;
+  const img = inputImag.value;
+
+  if (nom === "" || img === "" || prix === "" || quantite === "") {
+    erreurNom.textContent = "Veuillez remplir le nom.";
+    erreurCatigorie.textContent = "Veuillez remplir le Catigorie.";
+    erreurPrix.textContent = "Veuillez remplir le Prix.";
+    erreurExposition.textContent = "Veuillez remplir le Exposition.";
+    erreurQuentite.textContent = "Veuillez remplir le Quentite";
+    erreurUrl.textContent = "Veuillez remplir le Url de imge.";
+    return;
+  }
+
+  const NouvauPlantes = {
+    id: palnats.length,
+    name: nom,
+    category: categorire,
+    quantity: quantite,
+    price: prix,
+    exposition: exposition,
+    image: img || "imgerINtrovable.png",
+  };
+  palnats.unshift(NouvauPlantes);
+
+ closeLoginDialog()
+
+
+  AfficherLESCarts();
+  formulaireAjouter.reset();
+};
+
+formulaireAjouter.addEventListener("submit", (e) => {
+  e.preventDefault();
+  ajouterPlantes();
+});
+
+const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,30}$/;
+InputNeme.addEventListener("input", () => {
+  const nom = InputNeme.value.trim();
+
+  if (regexNom.test(nom)) {
+    erreurNom.textContent = "";
+    InputNeme.style.border = "2px solid green";
+  } else {
+    erreurNom.textContent = "Nom invalide.";
+    InputNeme.style.border = "2px solid red ";
+  }
+});
+
+console.log(InputQuantite);
+
+const regexquintite = /^[1-9]\d*$/;
+InputQuantite.addEventListener("input", () => {
+  const quentite = InputQuantite.value;
+
+  if (regexquintite.test(quentite)) {
+    erreurQuentite.textContent = "";
+    InputQuantite.style.border = "2px solid green";
+  } else {
+    erreurQuentite.textContent = "quentite invalide.";
+    InputQuantite.style.border = "2px solid red ";
+  }
+});
+
+
+
+const regexprix = /^\d+(\.\d+)?$/;
+inputPrix.addEventListener("input", () => {
+  const prix = inputPrix.value;
+
+  if (regexprix.test(prix)) {
+    erreurPrix.textContent = "";
+    inputPrix.style.border = "2px solid green";
+  } else {
+    erreurPrix.textContent = "prix invalide.";
+    inputPrix.style.border = "2px solid red ";
+  }
+});
+
+  const regexURl = /^https?:\/\/[\w.-]+\.[a-z]{2,}(\/\S*)?$/i;
+    inputImag.addEventListener("input", () => {
+
+    const url = inputImag.value;
+
+    if (regexURl.test(url)) {
+        erreurUrl.textContent = "";
+        inputImag.style.border = "2px solid green";
+    } else {
+        erreurUrl.textContent = "Url invalide.";
+        inputImag.style.border = "2px solid red ";
+    }
+
+});
+
+
+
+
+conntainerParents.addEventListener("click", (e) => {
+  const btnSupprimer = e.target.closest(".btn-supprimer");
+
+  if (btnSupprimer) {
+    const cart = e.target.closest(".plant-card-item");
+    const id = cart.dataset.id;
+    supprimerPlantes(id);
+    AfficherLESCarts();
+  }
+
+  const btnModification = e.target.closest(".btn-modfier");
+
+  if (btnModification) {
+    const cart = e.target.closest(".plant-card-item");
+    const id = cart.dataset.id;
+
+    showLoginDialog();
+  }
+});
+
+const supprimerPlantes = (id) => {
+  palnats = palnats.filter((palnat) => palnat.id != id);
+
+  console.log(palnats);
+};
