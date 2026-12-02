@@ -50,7 +50,7 @@
         <article class="crad">
           <p>Quantité</p>
 
-          <strong id="quantite"></strong>
+          <strong id="quantiteTotal"></strong>
         </article>
 
         <article class="crad">
@@ -237,7 +237,7 @@
       <dialog id="my-dialog">
         <div class="warrap">
         <form class="formulaite" id="formulaire-Ajouter" novalidate>
-          <h2>Ajouter une plante</h2>
+          <h2 id="modfier">Ajouter une plante</h2>
 
           <div>
             <label for="nom">Nom de la plant</label>
@@ -253,9 +253,12 @@
           <div>
             <label for="Catégorie">Catégorie</label>
             <select name="Catégorie" id="Catégorie">
-              <option value=""></option>
-              <option value=""></option>
-              <option value=""></option>
+              <option value="">Choisir une catégorie</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Succulente">Succulente</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
             </select>
             <span class="erreur" id="erreur-catigorie"></span>
           </div>
@@ -275,8 +278,9 @@
           <div>
             <label for="exposition">Exposition</label>
             <select name="Exposition" id="exposition">
-              <option value=""></option>
-              <option value=""></option>
+              <option value="">Choisir une catégorie</option>
+              <option value="Mi-ombre">Mi-ombre</option>
+              <option value="Plein soleil">Plein soleil</option>
             </select>
             <span class="erreur" id="erreur-exposition"></span>
           </div>
@@ -284,7 +288,7 @@
           <div>
             <label for="image">Image URL</label>
             <input
-              type="text"
+              type="url"
               id="image"
               placeholder="https://example.com/image.jpg"
             />

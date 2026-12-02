@@ -5,6 +5,13 @@ const myDialog = document.querySelector("#my-dialog");
 const InputNeme = document.querySelector("#nom");
 const SelectCategorie = document.querySelector("#Catégorie");
 const InputQuantite = document.querySelector("#quantite");
+ 
+const btn = document.querySelector(".btn-engrgister") 
+const modfier = document.querySelector("#modfier")
+
+console.log(btn);
+
+
 const inputPrix = document.querySelector("#prix");
 const Selectexposition = document.querySelector("#exposition");
 const inputImag = document.querySelector("#image");
@@ -26,7 +33,7 @@ const btnAnnuler = document.querySelector(".btn-annuler");
 
 const wrapper = document.querySelector(".warrap");
 
-const quantite = document.querySelector("#quantite")
+const quantite = document.querySelector("#quantiteTotal")
 const totale = document.querySelector("#totale")
 const referonce = document.querySelector("#ref")
 
@@ -172,13 +179,13 @@ const ajouterPlantes = () => {
   const exposition = Selectexposition.value;
   const img = inputImag.value;
 
-  if (nom === "" || img === "" || prix === "" || quantite === "") {
+  if (nom === "" || img === "" || prix === "" || quantite === "" || categorire === "") {
     erreurNom.textContent = "Veuillez remplir le nom.";
-erreurCatigorie.textContent = "Veuillez remplir la catégorie.";
-erreurPrix.textContent = "Veuillez remplir le prix.";
-erreurExposition.textContent = "Veuillez remplir l'exposition.";
-erreurQuentite.textContent = "Veuillez remplir la quantité.";
-erreurUrl.textContent = "Veuillez remplir l'URL de l'image.";
+    erreurCatigorie.textContent = "Veuillez choisir une catégorie.";
+    erreurPrix.textContent = "Veuillez remplir le prix.";
+    erreurExposition.textContent = "Veuillez remplir l'exposition.";
+    erreurQuentite.textContent = "Veuillez remplir la quantité.";
+    erreurUrl.textContent = "Veuillez remplir l'URL de l'image.";
     return;
   }
 
@@ -214,7 +221,8 @@ formulaireAjouter.addEventListener("submit", (e) => {
   
 });
 
-const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,30}$/;
+function validationFOrmulair(){
+  const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,30}$/;
 InputNeme.addEventListener("input", () => {
   const nom = InputNeme.value.trim();
 
@@ -270,7 +278,11 @@ inputPrix.addEventListener("input", () => {
     }
 
 });
+}
 
+
+
+validationFOrmulair()
 
 
 
@@ -281,7 +293,7 @@ conntainerParents.addEventListener("click", (e) => {
     const cart = e.target.closest(".plant-card-item");
     const id = cart.dataset.id;
     supprimerPlantes(id);
-    AfficherLESCarts();
+   
   }
 
   const btnModification = e.target.closest(".btn-modfier");
@@ -289,20 +301,25 @@ conntainerParents.addEventListener("click", (e) => {
   if (btnModification) {
     const cart = e.target.closest(".plant-card-item");
     const id = cart.dataset.id;
-
+    modificationPlantes(id)
     showLoginDialog();
   }
 });
 
+
 const supprimerPlantes = (id) => {
   palnats = palnats.filter((palnat) => palnat.id != id);
-
+  const confirmation = confirm("Voulez-vous vraiment supprimer cet élément ?")
+  if(confirmation){
+     AfficherLESCarts();
+     statistique()
+  }
+   
 };
 
 
 
 function statistique(){
-
 
   const ref = palnats.filter(plnat => (plnat.quantity > 0))
    referonce.textContent = ref.length
@@ -316,3 +333,47 @@ const totalQuantite = palnats.reduce((quantite, plant) =>  (quantite + plant.qua
    totale.textContent = `${valeurTotal} HD`
    
 }
+
+  
+
+let idModification = null
+
+const modificationPlantes = (id) => {
+
+  const moudifcation = palnats.find(plant => (plant.id === id))
+
+  
+  idModification = moudifcation.id
+
+
+   inputPrix.value = moudifcation.price;
+   InputNeme.value = moudifcation.name;
+   InputQuantite.value = moudifcation.quantity;
+   inputImag.value = moudifcation.image;
+   Selectexposition.value = moudifcation.exposition;
+
+  if(idModification){
+
+    btn.textContent = "Modifier"
+    modfier.textContent = "Modfier une plante"
+
+
+     moudifcation.price = inputPrix.value 
+     moudifcation.name = InputNeme.value
+     moudifcation.quantity = InputQuantite.value
+     moudifcation.image =  inputImag.value
+     moudifcation.exposition = Selectexposition.value 
+
+
+  }
+ 
+   
+
+
+ 
+
+}
+
+
+
+
