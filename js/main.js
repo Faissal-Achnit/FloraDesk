@@ -26,7 +26,12 @@ const btnAnnuler = document.querySelector(".btn-annuler");
 
 const wrapper = document.querySelector(".warrap");
 
-console.log(wrapper);
+const quantite = document.querySelector("#quantite")
+const totale = document.querySelector("#totale")
+const referonce = document.querySelector("#ref")
+
+
+
 
 btnAnnuler.addEventListener("click", () => {
   erreurNom.textContent = "";
@@ -64,27 +69,21 @@ async function recupererDonnee() {
   const response = await fetch("./js/plants.json");
 
   let data = await response.json();
-  console.log(data);
+  
 
   palnats = data.plants;
 
-  console.log(palnats);
+  
 
-  quantite = 0;
-  palnats.forEach((plant) => {
-    quantite = quantite + plant.quantity;
-  });
-  console.log(quantite);
-
-  const totalQuantite = palnats.reduce((quantite, plant) => {
-    return quantite + plant.quantity;
-  }, 0);
-  console.log(totalQuantite);
+    
 
   AfficherLESCarts();
+
+  statistique();
 }
 
 recupererDonnee();
+
 
 const AfficherLESCarts = () => {
   conntainerParents.replaceChildren();
@@ -100,7 +99,7 @@ const AfficherLESCarts = () => {
       Dsipnible.textContent = "stock critique";
       Dsipnible.className = "stock-critique";
     } else {
-      Dsipnible.textContent = "on stock";
+      Dsipnible.textContent = "En stock";
       Dsipnible.className = "en-stock";
     }
 
@@ -114,10 +113,10 @@ const AfficherLESCarts = () => {
     div.classList.add("stock");
 
     const name = document.createElement("strong");
-    name.textContent = `Name : ${plante.name}`;
+    name.textContent = `Nom : ${plante.name}`;
 
     const scientificName = document.createElement("small");
-    scientificName.textContent = `Scientific Name : ${plante.scientificName}`;
+    scientificName.textContent = plante.scientificName ?? "Non disponible";
     scientificName.style.color = "color: #1f6b3d;"
     scientificName.style.backgroundColor = "#ffff"
     
@@ -126,16 +125,16 @@ const AfficherLESCarts = () => {
     conntainerInforamtion.classList.add("text");
 
     const category = document.createElement("p");
-    category.textContent = `Category : ${plante.category}`;
+    category.textContent = `Catégorie  : ${plante.category}`;
 
     const exposition = document.createElement("p");
-    exposition.textContent = plante.exposition;
+    exposition.textContent = `Exposition : ${plante.exposition}`;
 
     const quantite = document.createElement("p");
-    quantite.textContent = `Quantity : ${plante.quantity}`;
+    quantite.textContent = `Quantité : ${plante.quantity} unités`;
 
     const price = document.createElement("strong");
-    price.textContent = `Price : ${plante.price} HD`;
+    price.textContent = `Prix : ${plante.price} DH`;
 
     const countainerButton = document.createElement("div");
     countainerButton.classList.add("btn");
@@ -175,16 +174,16 @@ const ajouterPlantes = () => {
 
   if (nom === "" || img === "" || prix === "" || quantite === "") {
     erreurNom.textContent = "Veuillez remplir le nom.";
-    erreurCatigorie.textContent = "Veuillez remplir le Catigorie.";
-    erreurPrix.textContent = "Veuillez remplir le Prix.";
-    erreurExposition.textContent = "Veuillez remplir le Exposition.";
-    erreurQuentite.textContent = "Veuillez remplir le Quentite";
-    erreurUrl.textContent = "Veuillez remplir le Url de imge.";
+erreurCatigorie.textContent = "Veuillez remplir la catégorie.";
+erreurPrix.textContent = "Veuillez remplir le prix.";
+erreurExposition.textContent = "Veuillez remplir l'exposition.";
+erreurQuentite.textContent = "Veuillez remplir la quantité.";
+erreurUrl.textContent = "Veuillez remplir l'URL de l'image.";
     return;
   }
 
   const NouvauPlantes = {
-    id: palnats.length,
+    id: palnats.length + 1,
     name: nom,
     category: categorire,
     quantity: quantite,
@@ -194,16 +193,25 @@ const ajouterPlantes = () => {
   };
   palnats.unshift(NouvauPlantes);
 
+  console.log(NouvauPlantes);
+  
+
  closeLoginDialog()
 
 
   AfficherLESCarts();
   formulaireAjouter.reset();
+  InputNeme.style.border = "";
+  InputQuantite.style.border = "";
+  inputPrix.style.border = "";
+  inputImag.style.border = "";
+
 };
 
 formulaireAjouter.addEventListener("submit", (e) => {
   e.preventDefault();
   ajouterPlantes();
+  
 });
 
 const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,30}$/;
@@ -219,7 +227,6 @@ InputNeme.addEventListener("input", () => {
   }
 });
 
-console.log(InputQuantite);
 
 const regexquintite = /^[1-9]\d*$/;
 InputQuantite.addEventListener("input", () => {
@@ -229,7 +236,7 @@ InputQuantite.addEventListener("input", () => {
     erreurQuentite.textContent = "";
     InputQuantite.style.border = "2px solid green";
   } else {
-    erreurQuentite.textContent = "quentite invalide.";
+    erreurQuentite.textContent = "Quentite invalide.";
     InputQuantite.style.border = "2px solid red ";
   }
 });
@@ -244,7 +251,7 @@ inputPrix.addEventListener("input", () => {
     erreurPrix.textContent = "";
     inputPrix.style.border = "2px solid green";
   } else {
-    erreurPrix.textContent = "prix invalide.";
+    erreurPrix.textContent = "Prix invalide.";
     inputPrix.style.border = "2px solid red ";
   }
 });
@@ -290,5 +297,22 @@ conntainerParents.addEventListener("click", (e) => {
 const supprimerPlantes = (id) => {
   palnats = palnats.filter((palnat) => palnat.id != id);
 
-  console.log(palnats);
 };
+
+
+
+function statistique(){
+
+
+  const ref = palnats.filter(plnat => (plnat.quantity > 0))
+   referonce.textContent = ref.length
+
+  
+const totalQuantite = palnats.reduce((quantite, plant) =>  (quantite + plant.quantity),0);
+   quantite.textContent = totalQuantite
+  
+
+   const valeurTotal = palnats.reduce((acc, plant) => (acc + plant.price * plant.quantity), 0)
+   totale.textContent = `${valeurTotal} HD`
+   
+}

@@ -44,25 +44,25 @@
       <section class="statique">
         <article class="crad">
           <p>Réf.</p>
-          <strong>42</strong>
+          <strong id="ref"></strong>
         </article>
 
         <article class="crad">
           <p>Quantité</p>
 
-          <strong>1 380</strong>
+          <strong id="quantite"></strong>
         </article>
 
         <article class="crad">
-          <p>Valeur</p>
+          <p>Valeur totale</p>
 
-          <strong>18 450 MAD</strong>
+          <strong id="totale">18 450 MAD</strong>
         </article>
       </section>
 
       <section class="meteo-api">
         <div class="carte-meteo">
-          <label class="inputrechrech" for="recHerche">nom de ville</label>
+          <label class="inputrechrech" for="recHerche">Nom de la ville</label>
 
           <input
             class="recherche"
@@ -82,7 +82,7 @@
 
       <section class="filters">
         <div class="search">
-          <label for="recherche">Name:</label>
+          <label for="recherche">Nom :</label>
           <input
             name="name"
             type="text"
@@ -92,22 +92,25 @@
         </div>
 
         <div lass="filter-group">
-          <label for="categorie">categorie :</label>
+          <label for="categorie">Catégorie :</label>
           <select class="categorie" id="categorie" name="categorie">
-            <option value="">Toutes les catégories</option>
+            <option value="Toutes les catégories">Toutes les catégories</option>
             <option value="plante">Plante</option>
             <option value="arbre">Arbre</option>
           </select>
         </div>
 
         <div class="tri">
-          <label for="tri">trier par :</label>
+          <label for="tri">Trier par :</label>
 
           <select class="tri" id="tri" name="tri">
             <option value="">par defaut</option>
-            <option value="">par defaut</option>
-            <option value="prix-asc">prix croissanst</option>
-            <option value="prix-desc">prix dcroissanst</option>
+            <option value="Nom (A → Z)">Nom (A → Z)</option>
+            <option value="Nom (Z → A)">Nom (Z → A)</option>
+            <option value="Prix croissant">Prix croissant</option>
+            <option value="Prix décroissant">Prix décroissant</option>
+            <option value="Quantité croissante">Quantité croissante</option>
+            <option value="Quantité décroissante">Quantité décroissante</option>
           </select>
         </div>
       </section>
