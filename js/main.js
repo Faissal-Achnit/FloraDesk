@@ -1,4 +1,5 @@
 let palnats = [];
+let idModification = null
 
 const myDialog = document.querySelector("#my-dialog");
 
@@ -9,7 +10,7 @@ const InputQuantite = document.querySelector("#quantite");
 const btn = document.querySelector(".btn-engrgister") 
 const modfier = document.querySelector("#modfier")
 
-console.log(btn);
+
 
 
 const inputPrix = document.querySelector("#prix");
@@ -24,7 +25,7 @@ const erreurExposition = document.querySelector("#erreur-exposition");
 const erreurQuentite = document.querySelector("#erreur-quentite");
 const erreurUrl = document.querySelector("#erreur-url");
 
-// countainer of all carte de plantes
+
 const conntainerParents = document.querySelector("#countainer-cart");
 
 const btnAjouter = document.querySelector(".btn-ajouter");
@@ -37,7 +38,11 @@ const quantite = document.querySelector("#quantiteTotal")
 const totale = document.querySelector("#totale")
 const referonce = document.querySelector("#ref")
 
+const inputRechercher = document.querySelector("#inputRecherche")
 
+const recherche = document.querySelector("#recherche")
+const categorie = document.querySelector("#categorie")
+const tri = document.querySelector("#tri")
 
 
 btnAnnuler.addEventListener("click", () => {
@@ -84,7 +89,7 @@ async function recupererDonnee() {
 
     
 
-  AfficherLESCarts();
+  AfficherLESCarts(palnats);
 
   statistique();
 }
@@ -92,7 +97,7 @@ async function recupererDonnee() {
 recupererDonnee();
 
 
-const AfficherLESCarts = () => {
+const AfficherLESCarts = (palnats) => {
   conntainerParents.replaceChildren();
 
   palnats.forEach((plante) => {
@@ -171,6 +176,9 @@ const AfficherLESCarts = () => {
   });
 };
 
+
+
+
 const ajouterPlantes = () => {
   const nom = InputNeme.value.trim().toLowerCase();
   const categorire = SelectCategorie.value;
@@ -179,18 +187,10 @@ const ajouterPlantes = () => {
   const exposition = Selectexposition.value;
   const img = inputImag.value;
 
-  if (nom === "" || img === "" || prix === "" || quantite === "" || categorire === "") {
-    erreurNom.textContent = "Veuillez remplir le nom.";
-    erreurCatigorie.textContent = "Veuillez choisir une catégorie.";
-    erreurPrix.textContent = "Veuillez remplir le prix.";
-    erreurExposition.textContent = "Veuillez remplir l'exposition.";
-    erreurQuentite.textContent = "Veuillez remplir la quantité.";
-    erreurUrl.textContent = "Veuillez remplir l'URL de l'image.";
-    return;
-  }
+
 
   const NouvauPlantes = {
-    id: palnats.length + 1,
+    id: new Date (),
     name: nom,
     category: categorire,
     quantity: quantite,
@@ -198,15 +198,20 @@ const ajouterPlantes = () => {
     exposition: exposition,
     image: img || "imgerINtrovable.png",
   };
+
   palnats.unshift(NouvauPlantes);
 
-  console.log(NouvauPlantes);
+
+  
+  
+
+  
   
 
  closeLoginDialog()
 
 
-  AfficherLESCarts();
+  AfficherLESCarts(palnats);
   formulaireAjouter.reset();
   InputNeme.style.border = "";
   InputQuantite.style.border = "";
@@ -311,7 +316,7 @@ const supprimerPlantes = (id) => {
   palnats = palnats.filter((palnat) => palnat.id != id);
   const confirmation = confirm("Voulez-vous vraiment supprimer cet élément ?")
   if(confirmation){
-     AfficherLESCarts();
+     AfficherLESCarts(palnats);
      statistique()
   }
    
@@ -336,15 +341,15 @@ const totalQuantite = palnats.reduce((quantite, plant) =>  (quantite + plant.qua
 
   
 
-let idModification = null
-
 const modificationPlantes = (id) => {
 
-  const moudifcation = palnats.find(plant => (plant.id === id))
+const moudifcation = palnats.find(plant => (plant.id === id))
 
   
-  idModification = moudifcation.id
+  
+idModification = moudifcation.id
 
+ 
 
    inputPrix.value = moudifcation.price;
    InputNeme.value = moudifcation.name;
@@ -365,15 +370,47 @@ const modificationPlantes = (id) => {
      moudifcation.exposition = Selectexposition.value 
 
 
+
   }
- 
-   
-
-
+  else
+  {
+     btn.textContent = "Enregistrer"
+    modfier.textContent = "Ajouter une plante"
+  }
  
 
 }
 
+ 
 
 
 
+
+
+recherche.addEventListener("input", () => {
+  
+ const nom = recherche.value.trim().toLowerCase();
+ const rechercheParNom = palnats.filter(plnat => (plnat.name.includes(nom)))
+ console.log(rechercheParNom);
+ AfficherLESCarts(rechercheParNom);
+})
+
+
+
+
+
+
+categorie.addEventListener("change", (e) => {
+  const filterCategorie = e.target.value
+  const rechercheParFilter = palnats.filter(plnat => (plnat.category.includes(filterCategorie)))
+
+})
+
+
+tri.addEventListener("change", (e) => {
+
+  const filterParTri = e.target.value
+
+  console.log(filterParTri);
+  
+})
