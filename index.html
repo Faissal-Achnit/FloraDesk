@@ -62,20 +62,57 @@
 
       <section class="meteo-api">
         <div class="carte-meteo">
-          <label class="inputrechrech" for="inputRecherche">Nom de la ville</label>
+          <label class="inputrechrech" for="inputRecherche"
+            >Nom de la ville</label
+          >
 
           <input
             class="recherche"
+            value="Youssoufia"
             type="text"
             id="inputRecherche"
             placeholder="rechreche par ville"
-            />
+          />
         </div>
+   
+        
+        
+        <div class="weather-info">
 
-        <div class="infromation">
-          <p>22 * C <span> Nuageux </span></p>
-          <p>Vent 14 km/h · Humidité 61 %</p>
-          <span>Arrosage conseillé : léger </span>
+  <!-- Temperature -->
+   
+  <div class="weather-item">
+    <i class="fa-solid fa-temperature-half temp-icon"></i>
+    <div>
+      <span>Température</span>
+      <p><strong id="temperature"></strong> °C</p>
+    </div>
+  </div>
+
+
+  <div class="weather-item">
+    <i class="fa-solid fa-wind wind-icon"></i>
+    <div>
+      <span>Vent</span>
+      <p><strong id="Vent"></strong> km/h</p>
+    </div>
+  </div>
+
+
+  <div class="weather-item">
+    <i class="fa-solid fa-droplet humidity-icon"></i>
+    <div>
+      <span>Humidité</span>
+      <p><strong id="humidity"></strong> %</p>
+    </div>
+  </div>
+
+</div>
+
+      <div class="countainer-cart">
+            
+          <p class="conseille">Conseil :<span id="conseille"></span></p>
+         </div> 
         </div>
       </section>
 
@@ -94,11 +131,11 @@
           <label for="categorie">Catégorie :</label>
           <select class="categorie" id="categorie" name="categorie">
             <option value="Toutes les catégories">Toutes les catégories</option>
-                    <option value="Aromatique">Aromatique</option>
-                    <option value="Plante d'intérieur">Plante d'intérieur</option>
-                    <option value="Arbre fruitier">Arbre fruitier</option>
-                    <option value="Succulente">Succulente</option>
-                    <option value="Plante ornementale">Plante ornementale</option>
+            <option value="Aromatique">Aromatique</option>
+            <option value="Plante d'intérieur">Plante d'intérieur</option>
+            <option value="Arbre fruitier">Arbre fruitier</option>
+            <option value="Succulente">Succulente</option>
+            <option value="Plante ornementale">Plante ornementale</option>
           </select>
         </div>
 
@@ -115,9 +152,13 @@
             <option value="Quantité décroissante">Quantité décroissante</option>
           </select>
         </div>
+         <div>
+          <button id="recharger" class="recharger">Reinitialiser</button>
+     </div>
       </section>
-
+    <p id="acunProduit"></p>
       <section id="countainer-cart" class="plant-card">
+        <span class="acunProduit" id="acunProduit"></span>
         <!-- <article class="plant-card-item">
           <small>En stock</small>
           
@@ -238,78 +279,87 @@
 
       <dialog id="my-dialog">
         <div class="warrap">
-        <form class="formulaite" id="formulaire-Ajouter" novalidate>
-          <h2 id="modfier">Ajouter une plante</h2>
+          <span id="erreur-chanps" class="message-erreur"></span>
+          <form class="formulaite" id="formulaire-Ajouter" novalidate>
+            <h2 id="modfier">Ajouter une plante</h2>
 
-          <div>
-            <label for="nom">Nom de la plant</label>
-            <input
-              type="text"
-              id="nom"
-              placeholder="Ex: Menthe Verte"
-              required
-            />
-            <span class="erreur" id="erreur-nom"></span>
-          </div>
-
-          <div>
-            <label for="Catégorie-ajouter">Catégorie</label>
-            <select name="Catégorie" id="Catégorie-ajouter">
-              <option value="">Choisir une catégorie</option>
-                    <option value="Aromatique">Aromatique</option>
-                    <option value="Plante d'intérieur">Plante d'intérieur</option>
-                    <option value="Arbre fruitier">Arbre fruitier</option>
-                    <option value="Succulente">Succulente</option>
-                    <option value="Plante ornementale">Plante ornementale</option>
-            </select>
-            <span class="erreur" id="erreur-catigorie"></span>
-          </div>
-
-          <div>
-            <label for="quantite">Quantite *</label>
-            <input class="valide novalide" type="number" id="quantite" />
-            <span class="erreur" id="erreur-quentite"></span>
-          </div>
-
-          <div>
-            <label for="prix">Prix (MAD) *</label>
-            <input type="number" id="prix" />
-            <span class="erreur" id="erreur-prix"></span>
-          </div>
-
-          <div>
-            <label for="exposition">Exposition</label>
-            <select name="Exposition" id="exposition">
-              <option value="">Choisir une Exposition</option>
-              <option value="Mi-ombre">Mi-ombre</option>
-              <option value="Plein soleil">Plein soleil</option>
-              <option value="Ombre">Ombre</option>
-            </select>
-            <span class="erreur" id="erreur-exposition"></span>
-          </div>
-
-          <div>
-            <label for="image">Image URL</label>
-            <input
-              type="url"
-              id="image"
-              placeholder="https://example.com/image.jpg"
-            />
-            <span class="erreur" id="erreur-url"></span>
-          </div>
-
-          <div class="btn">
             <div>
-            <button type="button" class="btn-annuler">Annuler</button>
+              <label for="nom">Nom de la plant</label>
+              <input
+                type="text"
+                id="nom"
+                placeholder="Ex: Menthe Verte"
+                required
+              />
+              <span class="erreur" id="erreur-nom"></span>
             </div>
+
             <div>
-            <button type="submit" class="btn-engrgister">Enregistrer</button>
+              <label for="Catégorie-ajouter">Catégorie</label>
+              <select name="Catégorie" id="Catégorie-ajouter">
+                <option value="">Choisir une catégorie</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Plante ornementale">Plante ornementale</option>
+              </select>
+              <span class="erreur" id="erreur-catigorie"></span>
             </div>
-          </div>
-        </form>
-      </div>
+
+            <div>
+              <label for="quantite">Quantite *</label>
+              <input class="valide novalide" type="number" id="quantite" />
+              <span class="erreur" id="erreur-quentite"></span>
+            </div>
+
+            <div>
+              <label for="prix">Prix (MAD) *</label>
+              <input type="number" id="prix" />
+              <span class="erreur" id="erreur-prix"></span>
+            </div>
+
+            <div>
+              <label for="exposition">Exposition</label>
+              <select name="Exposition" id="exposition">
+                <option value="">Choisir une Exposition</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+                <option value="Plein soleil">Plein soleil</option>
+                <option value="Ombre">Ombre</option>
+              <option value="Lumière indirecte">Lumière indirecte</option>  
+              </select>
+              <span class="erreur" id="erreur-exposition"></span>
+            </div>
+
+            <div>
+              <label for="image">Image URL</label>
+              <input
+                type="url"
+                id="image"
+                placeholder="https://example.com/image.jpg"
+              />
+              <span class="erreur" id="erreur-url"></span>
+            </div>
+
+            <div class="btn">
+              <div>
+                <button type="button" class="btn-annuler">Annuler</button>
+              </div>
+              <div>
+                <button type="submit" class="btn-engrgister">
+                  Enregistrer
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
       </dialog>
     </main>
+
+    <footer class="footer">
+  <p>🌱 FloraDesk</p>
+  <small>© 2026 FloraDesk — Fait avec 💚 pour la nature</small>
+</footer>
     <script src="./js/main.js"></script>
   </body>
 </html>

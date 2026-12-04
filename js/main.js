@@ -1,18 +1,16 @@
 let palnats = [];
-let idModification = null
+let idModification = null;
 
 const myDialog = document.querySelector("#my-dialog");
 
 const InputNeme = document.querySelector("#nom");
 const SelectCategorie = document.querySelector("#Catégorie-ajouter");
 const InputQuantite = document.querySelector("#quantite");
- 
-const btn = document.querySelector(".btn-engrgister") 
-const modfier = document.querySelector("#modfier")
 
+const btn = document.querySelector(".btn-engrgister");
+const modfier = document.querySelector("#modfier");
 
-
-
+const erreurChanps = document.querySelector("#erreur-chanps");
 
 const inputPrix = document.querySelector("#prix");
 const Selectexposition = document.querySelector("#exposition");
@@ -26,6 +24,21 @@ const erreurExposition = document.querySelector("#erreur-exposition");
 const erreurQuentite = document.querySelector("#erreur-quentite");
 const erreurUrl = document.querySelector("#erreur-url");
 
+const inputrechrech = document.querySelector(".inputrechrech")
+
+const recharger = document.querySelector("#recharger")
+
+
+
+
+
+const acunProduit = document.querySelector("#acunProduit")
+
+
+const Vent = document.querySelector("#Vent")
+const temperature = document.querySelector("#temperature")
+const humidity = document.querySelector("#humidity")
+
 
 const conntainerParents = document.querySelector("#countainer-cart");
 
@@ -35,16 +48,20 @@ const btnAnnuler = document.querySelector(".btn-annuler");
 
 const wrapper = document.querySelector(".warrap");
 
-const quantite = document.querySelector("#quantiteTotal")
-const totale = document.querySelector("#totale")
-const referonce = document.querySelector("#ref")
+const quantite = document.querySelector("#quantiteTotal");
+const totale = document.querySelector("#totale");
+const referonce = document.querySelector("#ref");
 
-const inputRechercher = document.querySelector("#inputRecherche")
+const inputRechercher = document.querySelector("#inputRecherche"); 
 
-const recherche = document.querySelector("#recherche")
-const categorie = document.querySelector("#categorie")
-const tri = document.querySelector("#tri")
+const conseille  = document.querySelector("#conseille")
 
+
+const inputRecherche = document.querySelector("#inputRecherche")
+
+const recherche = document.querySelector("#recherche");
+const categorie = document.querySelector("#categorie");
+const tri = document.querySelector("#tri");
 
 btnAnnuler.addEventListener("click", () => {
   erreurNom.textContent = "";
@@ -62,43 +79,65 @@ btnAnnuler.addEventListener("click", () => {
   erreurUrl.textContent = "";
   inputImag.style.border = "";
 
+  erreurChanps.textContent = "";
+  erreurChanps.style.display = "";
+  erreurCatigorie.classList.toggle("message-erreur");
+
   closeDialog();
 });
 
-const  closeDialog = () => {
+const closeDialog = () => {
   myDialog.close();
   formulaireAjouter.reset();
-}
-
+};
 
 const openDialog = () => {
   myDialog.showModal();
-}
+};
 
 btnAjouter.addEventListener("click", () => {
   openDialog();
 });
 
 async function recupererDonnee() {
+  
+
+  try {
+
   const response = await fetch("./js/plants.json");
 
-  let data = await response.json();
+  if(!response.ok){
+
   
+     throw new Error(`HTTP error! Status: ${response.status}`);
+    
+  }
+
+  let data = await response.json();
 
   palnats = data.plants;
-
-
+} catch (error){
+  console.error(error.message);
   
-
-    
+}
 
   AfficherLESCarts(palnats);
 
   statistique();
 }
 
-recupererDonnee();
 
+async function init() {
+await recupererDonnee();
+await getData(inputRecherche.value)
+
+}
+init()
+
+recharger.addEventListener("click", () => {
+  AfficherLESCarts(palnats)
+  acunProduit.textContent = ""
+})
 
 const AfficherLESCarts = (palnats) => {
   conntainerParents.replaceChildren();
@@ -117,7 +156,10 @@ const AfficherLESCarts = (palnats) => {
       Dsipnible.textContent = "En stock";
       Dsipnible.className = "en-stock";
     }
-
+   
+    
+     
+  
     const imag = document.createElement("img");
 
     imag.src = plante.image;
@@ -129,12 +171,12 @@ const AfficherLESCarts = (palnats) => {
 
     const name = document.createElement("strong");
     name.textContent = `Nom : ${plante.name}`;
-
+ 
+ 
     const scientificName = document.createElement("small");
     scientificName.textContent = plante.scientificName ?? "Non disponible";
-    scientificName.style.color = "color: #1f6b3d;"
-    scientificName.style.backgroundColor = "#ffff"
-    
+    scientificName.style.color = "color: #1f6b3d;";
+    scientificName.style.backgroundColor = "#ffff";
 
     const conntainerInforamtion = document.createElement("div");
     conntainerInforamtion.classList.add("text");
@@ -187,10 +229,21 @@ const ajouterPlantes = () => {
   const exposition = Selectexposition.value;
   const img = inputImag.value;
 
-
+  if (
+    nom === "" ||
+    categorire === "" ||
+    quantite === "" ||
+    prix === "" ||
+    exposition === "" ||
+    img === ""
+  ) {
+    erreurChanps.textContent = "Veuillez remplir tous les champs obligatoires.";
+    erreurChanps.style.display = "block";
+    return;
+  }
 
   const NouvauPlantes = {
-    id: new Date (),
+    id: "plt-" + crypto.randomUUID(),
     name: nom,
     category: categorire,
     quantity: Number(quantite),
@@ -200,8 +253,9 @@ const ajouterPlantes = () => {
   };
 
   palnats.unshift(NouvauPlantes);
-  
- closeDialog()
+console.log(NouvauPlantes);
+
+  closeDialog();
 
   AfficherLESCarts(palnats);
   formulaireAjouter.reset();
@@ -209,70 +263,63 @@ const ajouterPlantes = () => {
   InputQuantite.style.border = "";
   inputPrix.style.border = "";
   inputImag.style.border = "";
-
 };
 
-
-function validerFormulaire(){
+function validerFormulaire() {
   const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,30}$/;
-   InputNeme.addEventListener("input", () => {
-  const nom = InputNeme.value.trim();
+  InputNeme.addEventListener("input", () => {
+    const nom = InputNeme.value.trim();
 
-  if (regexNom.test(nom)) {
-    erreurNom.textContent = "";
-    InputNeme.style.border = "2px solid green";
-  } else {
-    erreurNom.textContent = "Nom invalide.";
-    InputNeme.style.border = "2px solid red ";
-  }
-});
+    if (regexNom.test(nom)) {
+      erreurNom.textContent = "";
+      InputNeme.style.border = "2px solid green";
+    } else {
+      erreurNom.textContent = "Nom invalide.";
+      InputNeme.style.border = "2px solid red ";
+    }
+  });
 
+  const regexquintite = /^[1-9]\d*$/;
+  InputQuantite.addEventListener("input", () => {
+    const quentite = InputQuantite.value;
 
-const regexquintite = /^[1-9]\d*$/;
-InputQuantite.addEventListener("input", () => {
-  const quentite = InputQuantite.value;
+    if (regexquintite.test(quentite)) {
+      erreurQuentite.textContent = "";
+      InputQuantite.style.border = "2px solid green";
+    } else {
+      erreurQuentite.textContent = "Quentite invalide.";
+      InputQuantite.style.border = "2px solid red ";
+    }
+  });
 
-  if (regexquintite.test(quentite)) {
-    erreurQuentite.textContent = "";
-    InputQuantite.style.border = "2px solid green";
-  } else {
-    erreurQuentite.textContent = "Quentite invalide.";
-    InputQuantite.style.border = "2px solid red ";
-  }
-});
+  const regexprix = /^\d+(\.\d+)?$/;
+  inputPrix.addEventListener("input", () => {
+    const prix = inputPrix.value;
 
-
-
-const regexprix = /^\d+(\.\d+)?$/;
-inputPrix.addEventListener("input", () => {
-  const prix = inputPrix.value;
-
-  if (regexprix.test(prix)) {
-    erreurPrix.textContent = "";
-    inputPrix.style.border = "2px solid green";
-  } else {
-    erreurPrix.textContent = "Prix invalide.";
-    inputPrix.style.border = "2px solid red ";
-  }
-});
+    if (regexprix.test(prix)) {
+      erreurPrix.textContent = "";
+      inputPrix.style.border = "2px solid green";
+    } else {
+      erreurPrix.textContent = "Prix invalide.";
+      inputPrix.style.border = "2px solid red ";
+    }
+  });
 
   const regexURl = /^https?:\/\/[\w.-]+\.[a-z]{2,}(\/\S*)?$/i;
-    inputImag.addEventListener("input", () => {
-
+  inputImag.addEventListener("input", () => {
     const url = inputImag.value;
 
     if (regexURl.test(url)) {
-        erreurUrl.textContent = "";
-        inputImag.style.border = "2px solid green";
+      erreurUrl.textContent = "";
+      inputImag.style.border = "2px solid green";
     } else {
-        erreurUrl.textContent = "Url invalide.";
-        inputImag.style.border = "2px solid red ";
+      erreurUrl.textContent = "Url invalide.";
+      inputImag.style.border = "2px solid red ";
     }
-
-});
+  });
 }
 
-validerFormulaire()
+validerFormulaire();
 
 conntainerParents.addEventListener("click", (e) => {
   const btnSupprimer = e.target.closest(".btn-supprimer");
@@ -281,7 +328,7 @@ conntainerParents.addEventListener("click", (e) => {
     const cart = e.target.closest(".plant-card-item");
     const id = cart.dataset.id;
     supprimerPlantes(id);
-   
+    filtrerPlantes()
   }
 
   const btnModification = e.target.closest(".btn-modfier");
@@ -289,50 +336,46 @@ conntainerParents.addEventListener("click", (e) => {
   if (btnModification) {
     const cart = e.target.closest(".plant-card-item");
     const id = cart.dataset.id;
-    remplirLeschampsModification(id)
+    remplirLeschampsModification(id);
     openDialog();
   }
 });
 
-
 const supprimerPlantes = (id) => {
   palnats = palnats.filter((palnat) => palnat.id != id);
-  const confirmation = confirm("Voulez-vous vraiment supprimer cet élément ?")
-  if(confirmation){
-     AfficherLESCarts(palnats);
-     statistique()
+  const confirmation = confirm("Voulez-vous vraiment supprimer cet élément ?");
+  if (confirmation) {
+    AfficherLESCarts(palnats);
+    statistique();
   }
-   
 };
 
-
 const statistique = () => {
-   const ref = palnats.filter(plnat => (plnat.quantity > 0))
-   referonce.textContent = ref.length
+  const ref = palnats.filter((plnat) => plnat.quantity > 0);
+  referonce.textContent = ref.length;
 
-  
-const totalQuantite = palnats.reduce((quantite, plant) =>  (quantite + plant.quantity),0);
-   quantite.textContent = totalQuantite
-  
+  const totalQuantite = palnats.reduce(
+    (quantite, plant) => quantite + plant.quantity,
+    0,
+  );
+  quantite.textContent = totalQuantite;
 
-   const valeurTotal = palnats.reduce((acc, plant) => (acc + plant.price * plant.quantity), 0)
-   totale.textContent = `${valeurTotal} HD`
-}
-
-
+  const valeurTotal = palnats.reduce(
+    (acc, plant) => acc + plant.price * plant.quantity,
+    0,
+  );
+  totale.textContent = `${valeurTotal} HD`;
+};
 
 const remplirLeschampsModification = (id) => {
-
-  const moudifcation = palnats.find(plant => plant.id === id);
+  const moudifcation = palnats.find((plant) => plant.id === id);
 
   if (!moudifcation) return;
 
-
-  
   idModification = moudifcation.id;
 
-  console.log(idModification);
-  
+
+
   inputPrix.value = moudifcation.price;
   InputNeme.value = moudifcation.name;
   InputQuantite.value = moudifcation.quantity;
@@ -340,28 +383,17 @@ const remplirLeschampsModification = (id) => {
   Selectexposition.value = moudifcation.exposition;
   SelectCategorie.value = moudifcation.category;
 
-
-
-
-  
-
   btn.textContent = "Modifier";
   modfier.textContent = "Modifier une plante";
 
- 
   inputImag.disabled = true;
   Selectexposition.disabled = true;
   InputNeme.disabled = true;
 };
 
-
 const enregistrerModification = () => {
-
-  const plante = palnats.find(plant => plant.id === idModification);
-  console.log(plante);
-  
-
-  
+  const plante = palnats.find((plant) => plant.id === idModification);
+ 
 
   if (!plante) return;
 
@@ -385,101 +417,138 @@ const enregistrerModification = () => {
   AfficherLESCarts(palnats);
 };
 
-
-
-
 btn.addEventListener("click", (e) => {
   e.preventDefault();
 
   if (idModification !== null) {
     enregistrerModification();
-     statistique()
+    statistique();
   } else {
     ajouterPlantes();
-     statistique()
+    statistique();
   }
 });
 
 
 
-
-recherche.addEventListener("input", () => {
- const nom = recherche.value.trim().toLowerCase();
- const rechercheParNom = palnats.filter(plnat => (plnat.name.toLowerCase().includes(nom)))
- console.log(rechercheParNom);
- AfficherLESCarts(rechercheParNom);
-})
+const filtrerPlantes = () => {
+  const nom = recherche.value.trim().toLowerCase();
 
 
-categorie.addEventListener("change", (e) => {
-  const filterCategorie = categorie.value
-  if(filterCategorie === "Toutes les catégories"){
-    AfficherLESCarts(palnats);
-    return
-  }
-  const rechercheParFilter = palnats.filter(plnat => (plnat.category.includes(filterCategorie)))
-  AfficherLESCarts(rechercheParFilter) 
-  console.log(filterCategorie);
-})
+  let resultat = palnats.filter((plante) =>
+    plante.name.toLowerCase().includes(nom),
+  );
 
 
-tri.addEventListener("change", (e) => {
-
-  const filterParTri = tri.value
-  console.log(filterParTri);
-  
-   if (filterParTri === ""){
-    AfficherLESCarts(palnats);
-    return
-  }
-
-  else if(filterParTri === "Nom (A → Z)"){
-
-  const TriParNomAZ = [...palnats].sort((a, b) =>
-  a.name.localeCompare(b.name));
-  
-  AfficherLESCarts(TriParNomAZ)
-
+ if(resultat.length === 0){
+  acunProduit.textContent = "Aucune plante trouvée";
+ } else {
+   acunProduit.textContent = ""
+ }
  
-  } else if (filterParTri === "Nom (Z → A)"){
-
-    
-  const TriParNomAZ = [...palnats].sort((a, b) => b.name.localeCompare(a.name));
   
-  AfficherLESCarts(TriParNomAZ)
-
-  } else if (filterParTri === "Prix croissant"){
-
-    
-  const PrixCroissant = [...palnats].sort((a, b) => a.price - b.price);
   
-  AfficherLESCarts(PrixCroissant)
-  } else if (filterParTri === "Prix décroissant"){
 
-    
-  const PrixdeCroissant = [...palnats].sort((a, b) => b.price - a.price);
+  const filterCategorie = categorie.value;
+
+  if (filterCategorie !== "Toutes les catégories") {
+    resultat = resultat.filter((plante) => plante.category === filterCategorie);
+  }
+
+  const filterParTri = tri.value;
+
+  if (filterParTri === "Nom (A → Z)") {
+    resultat.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (filterParTri === "Nom (Z → A)") {
+    resultat.sort((a, b) => b.name.localeCompare(a.name));
+  } else if (filterParTri === "Prix croissant") {
+    resultat.sort((a, b) => a.price - b.price);
+  } else if (filterParTri === "Prix décroissant") {
+    resultat.sort((a, b) => b.price - a.price);
+  } else if (filterParTri === "Quantité croissante") {
+    resultat.sort((a, b) => a.quantity - b.quantity);
+  } else if (filterParTri === "Quantité décroissante") {
+    resultat.sort((a, b) => b.quantity - a.quantity);
+  }
+
+  AfficherLESCarts(resultat);
+};
+
+
+
+recherche.addEventListener("input", filtrerPlantes);
+categorie.addEventListener("change", filtrerPlantes);
+tri.addEventListener("change", filtrerPlantes);
+   
+
+
+
+
+async function getData(city){
   
-  AfficherLESCarts(PrixdeCroissant)
-       
-  } else if (filterParTri === "Quantité croissante"){
 
-    
-  const QuantiteCroissante = [...palnats].sort((a, b) => a.price - b.price);
-  
-  AfficherLESCarts(QuantiteCroissante)
-  }  else if (filterParTri === "Quantité décroissante"){
 
-    
-  const QuantiteDroissante = [...palnats].sort((a, b) => b.price - a.price);
-  
-  AfficherLESCarts(QuantiteDroissante)
-  } 
-
- })
+const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
   
  
 
+  const data =  await response.json();
+
+  
+
+  const resulta = data.results
+  inputrechrech.style.fontSize = "30px"
+  
+ const { latitude, longitude, name, country } = resulta[0];
 
 
+ const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m&timezone=auto`);
+
+ const weatherData = await weatherRes.json()
+
+const current = await weatherData.current
+
+  
+  
+  
+  const {precipitation, temperature_2m, wind_speed_10m } = current
+  
+  inputrechrech.textContent = name
+ 
+  Vent.textContent = wind_speed_10m 
+  temperature.textContent = temperature_2m
+  humidity.textContent = precipitation
+
+
+if(temperature_2m <= 10){
+ conseille.textContent =  "Protéger du froid" 
+} else if (temperature_2m >= 30){
+  conseille.textContent =  "Surveiller l'hydratation" 
+}
+if(wind_speed_10m >= 30){
+ conseille.textContent =  "Protéger les plantes fragiles" 
+} 
+if(precipitation <= 30){
+ conseille.textContent =  "Vérifier le sol" 
+} else if (precipitation >= 80){
+conseille.textContent =  "Réduire l'arrosage" 
+} else {
+  conseille.textContent = "Entretien régulier"
+}
+}
+
+
+inputRecherche.addEventListener("input", (e) => {
+  if (inputRecherche.value.length > 2)
+    getData(inputRecherche.value)
+    if(inputRecherche.value.length == 0){
+       inputrechrech.textContent = "enter le nom ville"
+ 
+  Vent.textContent = "vente" 
+  temperature.textContent = "temperature"
+  humidity.textContent = "humidity"
+   conseille.textContent =  "aucun conseil en ce moment" 
+    }
+})
 
 
