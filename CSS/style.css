@@ -567,3 +567,12 @@ dialog .btn-engrgister {
         margin-top: 10px;
     }
 }
+#loader {
+  color: #2A7A4B;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+#loader::before {
+  content: "⏳ ";
+}

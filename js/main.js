@@ -29,9 +29,6 @@ const inputrechrech = document.querySelector(".inputrechrech")
 const recharger = document.querySelector("#recharger")
 
 
-
-
-
 const acunProduit = document.querySelector("#acunProduit")
 
 
@@ -58,10 +55,15 @@ const conseille  = document.querySelector("#conseille")
 
 
 const inputRecherche = document.querySelector("#inputRecherche")
-
+const loader = document.querySelector("#loader");
 const recherche = document.querySelector("#recherche");
 const categorie = document.querySelector("#categorie");
 const tri = document.querySelector("#tri");
+
+const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,30}$/;
+  const regexquintite = /^[1-9]\d*$/;
+const regexprix = /^\d+(\.\d+)?$/;
+const regexURl = /^https?:\/\/[\w.-]+\.[a-z]{2,}(\/\S*)?$/i;
 
 btnAnnuler.addEventListener("click", () => {
   erreurNom.textContent = "";
@@ -130,6 +132,7 @@ async function recupererDonnee() {
 async function init() {
 await recupererDonnee();
 await getData(inputRecherche.value)
+
 
 }
 init()
@@ -221,26 +224,38 @@ const AfficherLESCarts = (palnats) => {
   });
 };
 
+
 const ajouterPlantes = () => {
   const nom = InputNeme.value.trim().toLowerCase();
   const categorire = SelectCategorie.value;
   const quantite = InputQuantite.value;
   const prix = inputPrix.value;
   const exposition = Selectexposition.value;
-  const img = inputImag.value;
+  const img = inputImag.value.trim();
 
-  if (
+   if (
     nom === "" ||
     categorire === "" ||
     quantite === "" ||
     prix === "" ||
-    exposition === "" ||
-    img === ""
+    exposition === "" 
+    
   ) {
     erreurChanps.textContent = "Veuillez remplir tous les champs obligatoires.";
     erreurChanps.style.display = "block";
     return;
   }
+
+   if (
+    !regexNom.test(nom) ||
+    !regexquintite.test(quantite) ||
+    !regexprix.test(prix) 
+   ){
+    
+    return;
+
+   }
+
 
   const NouvauPlantes = {
     id: "plt-" + crypto.randomUUID(),
@@ -265,8 +280,10 @@ console.log(NouvauPlantes);
   inputImag.style.border = "";
 };
 
+
+
 function validerFormulaire() {
-  const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,30}$/;
+  
   InputNeme.addEventListener("input", () => {
     const nom = InputNeme.value.trim();
 
@@ -279,7 +296,7 @@ function validerFormulaire() {
     }
   });
 
-  const regexquintite = /^[1-9]\d*$/;
+ 
   InputQuantite.addEventListener("input", () => {
     const quentite = InputQuantite.value;
 
@@ -292,7 +309,7 @@ function validerFormulaire() {
     }
   });
 
-  const regexprix = /^\d+(\.\d+)?$/;
+  
   inputPrix.addEventListener("input", () => {
     const prix = inputPrix.value;
 
@@ -303,9 +320,9 @@ function validerFormulaire() {
       erreurPrix.textContent = "Prix invalide.";
       inputPrix.style.border = "2px solid red ";
     }
+   
   });
 
-  const regexURl = /^https?:\/\/[\w.-]+\.[a-z]{2,}(\/\S*)?$/i;
   inputImag.addEventListener("input", () => {
     const url = inputImag.value;
 
@@ -319,7 +336,9 @@ function validerFormulaire() {
   });
 }
 
-validerFormulaire();
+validerFormulaire()
+
+
 
 conntainerParents.addEventListener("click", (e) => {
   const btnSupprimer = e.target.closest(".btn-supprimer");
@@ -397,9 +416,23 @@ const enregistrerModification = () => {
 
   if (!plante) return;
 
-  plante.quantity = InputQuantite.value;
+  
+  if (
+ 
+    !regexquintite.test(quantite) ||
+    !regexprix.test(prix) 
+   ){
+    erreurChanps.textContent = "Veuillez remplir tous les champs obligatoires pour modifier la plante.";
+    erreurChanps.style.display = "block";
+    return;
+
+   }
+
+       plante.quantity = InputQuantite.value;
   plante.price = inputPrix.value;
   plante.category = SelectCategorie.value;
+
+
 
   idModification = null;
 
@@ -475,7 +508,6 @@ const filtrerPlantes = () => {
 };
 
 
-
 recherche.addEventListener("input", filtrerPlantes);
 categorie.addEventListener("change", filtrerPlantes);
 tri.addEventListener("change", filtrerPlantes);
@@ -485,70 +517,90 @@ tri.addEventListener("change", filtrerPlantes);
 
 
 async function getData(city){
-  
+     
+  if (!city.trim()) {
+      inputrechrech.textContent = "Veuillez saisir une ville";
+      return;
+    }
 
+    loader.hidden = false;
+    try { 
 
-const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
-  
+   const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
+   const data =  await response.json();
+
+   if(!response.ok){
+    throw new Error(`Response status: ${response.status}`);
+   }
+
+   const resulta = data.results
+
  
+      if (!resulta || resulta.length === 0) {
+      inputrechrech.textContent = "Ville introuvable";
+      inputrechrech.style.color = "red";
+      return;
+    }
+    
+    const { latitude, longitude, name, country } = resulta[0];
+    inputrechrech.style.color = "white";
+     inputrechrech.style.fontSize = "20px";
+    inputrechrech.textContent = `${name}, ${country}`;
 
-  const data =  await response.json();
-
-  
-
-  const resulta = data.results
-  inputrechrech.style.fontSize = "30px"
-  
- const { latitude, longitude, name, country } = resulta[0];
-
-
- const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m&timezone=auto`);
-
+  const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m&timezone=auto`);
+  if(!weatherRes.ok){
+      throw new Error(`Response status: ${weatherRes.status}`);
+  }
  const weatherData = await weatherRes.json()
 
-const current = await weatherData.current
-
-  
-  
-  
+  const current = await weatherData.current
   const {precipitation, temperature_2m, wind_speed_10m } = current
-  
-  inputrechrech.textContent = name
- 
   Vent.textContent = wind_speed_10m 
   temperature.textContent = temperature_2m
   humidity.textContent = precipitation
 
-
-if(temperature_2m <= 10){
- conseille.textContent =  "Protéger du froid" 
-} else if (temperature_2m >= 30){
-  conseille.textContent =  "Surveiller l'hydratation" 
+  if(temperature_2m <= 2){
+     conseille.textContent = "En cas de température inférieure ou égale à 2 °C, il faut protéger les plantes fragiles contre le gel"
+  }
+else if(temperature >= 35){
+    conseille.textContent = "Lorsque la température dépasse 35 °C, il faut surveiller l'hydratation des plantes et vérifier régulièrement l'humidité du so"
+    
+}else if(wind_speed_10m >= 40){
+  conseille.textContent = "Lorsque la vitesse du vent atteint 40 km/h, il faut tuteurer les jeunes plantes pour éviter qu'elles soient endommagées."
 }
-if(wind_speed_10m >= 30){
- conseille.textContent =  "Protéger les plantes fragiles" 
-} 
-if(precipitation <= 30){
- conseille.textContent =  "Vérifier le sol" 
-} else if (precipitation >= 80){
-conseille.textContent =  "Réduire l'arrosage" 
-} else {
-  conseille.textContent = "Entretien régulier"
-}
+else{
+   conseille.textContent =  conseille.textContent = "Conditions normales : arrosage habituel.";
 }
 
+ } catch(erreur){
+       console.error(erreur.message)
+       inputrechrech.textContent = "Erreur réseau. Vérifiez votre connexion.";
+ }  finally {
 
-inputRecherche.addEventListener("input", (e) => {
+    loader.hidden = true;
+
+  }
+
+    
+}
+
+
+inputRecherche.addEventListener("keydown", (e) => {
+     inputrechrech.textContent = "Veuillez saisir une ville"
+     inputrechrech.style.color = "#F6F6FD"
+  if(e.key === "Enter"){
   if (inputRecherche.value.length > 2)
     getData(inputRecherche.value)
     if(inputRecherche.value.length == 0){
-       inputrechrech.textContent = "enter le nom ville"
+    
+
  
   Vent.textContent = "vente" 
   temperature.textContent = "temperature"
   humidity.textContent = "humidity"
    conseille.textContent =  "aucun conseil en ce moment" 
     }
+  }
 })
 
 
