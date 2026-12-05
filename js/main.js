@@ -61,7 +61,7 @@ const categorie = document.querySelector("#categorie");
 const tri = document.querySelector("#tri");
 
 const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,30}$/;
-  const regexquintite = /^[1-9]\d*$/;
+const regexquintite = /^[1-9]\d*$/;
 const regexprix = /^\d+(\.\d+)?$/;
 const regexURl = /^https?:\/\/[\w.-]+\.[a-z]{2,}(\/\S*)?$/i;
 
