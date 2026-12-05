@@ -264,7 +264,7 @@ const ajouterPlantes = () => {
     quantity: Number(quantite),
     price: Number(prix),
     exposition: exposition,
-    image: img || "imgerINtrovable.png",
+    image: img || "/asset/imgerINtrovable.png",
   };
 
   palnats.unshift(NouvauPlantes);
