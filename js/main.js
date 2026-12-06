@@ -28,7 +28,7 @@ const inputrechrech = document.querySelector(".inputrechrech")
 
 const recharger = document.querySelector("#recharger")
 
-
+const nomberTotalPlantes = document.querySelector("#nomberTotalPlantes");
 const acunProduit = document.querySelector("#acunProduit")
 
 
@@ -60,10 +60,10 @@ const recherche = document.querySelector("#recherche");
 const categorie = document.querySelector("#categorie");
 const tri = document.querySelector("#tri");
 
-const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,30}$/;
-const regexquintite = /^[1-9]\d*$/;
+const regexNom = /^[A-Za-zÀ-ÿ ]+$/;
+const regexquintite = /^\d+$/;
 const regexprix = /^\d+(\.\d+)?$/;
-const regexURl = /^https?:\/\/[\w.-]+\.[a-z]{2,}(\/\S*)?$/i;
+
 
 btnAnnuler.addEventListener("click", () => {
   erreurNom.textContent = "";
@@ -84,6 +84,13 @@ btnAnnuler.addEventListener("click", () => {
   erreurChanps.textContent = "";
   erreurChanps.style.display = "";
   erreurCatigorie.classList.toggle("message-erreur");
+
+  btn.textContent = "Ajouter";
+  modfier.textContent = "Ajouter une plante";
+  inputImag.disabled = false;
+  Selectexposition.disabled = false;
+  InputNeme.disabled = false;
+ 
 
   closeDialog();
 });
@@ -133,6 +140,12 @@ async function init() {
 await recupererDonnee();
 await getData(inputRecherche.value)
 
+// if(!localStorage.getItem("plantes")){
+//   await recupererDonnee()
+//   localStorage.setItem("plantes", JSON.stringify(palnats))
+// } else { 
+//   palnats = JSON.parse(localStorage.getItem("plantes"));
+// }
 
 }
 init()
@@ -142,13 +155,19 @@ recharger.addEventListener("click", () => {
   acunProduit.textContent = ""
 })
 
+
 const AfficherLESCarts = (palnats) => {
+ nomberTotalPlantes.textContent = palnats.length  
+
   conntainerParents.replaceChildren();
 
   palnats.forEach((plante) => {
     const conntainerCarte = document.createElement("article");
     conntainerCarte.classList.add("plant-card-item");
     conntainerCarte.dataset.id = plante.id;
+
+    
+    
 
     const Dsipnible = document.createElement("small");
 
@@ -246,15 +265,15 @@ const ajouterPlantes = () => {
     return;
   }
 
-   if (
-    !regexNom.test(nom) ||
-    !regexquintite.test(quantite) ||
-    !regexprix.test(prix) 
-   ){
-    
-    return;
+    if (
+      !regexNom.test(nom) ||
+      !regexquintite.test(quantite) ||
+      !regexprix.test(prix) 
+    ){
+      
+      return;
 
-   }
+    }
 
 
   const NouvauPlantes = {
@@ -273,6 +292,9 @@ console.log(NouvauPlantes);
   closeDialog();
 
   AfficherLESCarts(palnats);
+
+  // localStorage.setItem("plantes", JSON.stringify(palnats))
+
   formulaireAjouter.reset();
   InputNeme.style.border = "";
   InputQuantite.style.border = "";
@@ -323,17 +345,6 @@ function validerFormulaire() {
    
   });
 
-  inputImag.addEventListener("input", () => {
-    const url = inputImag.value;
-
-    if (regexURl.test(url)) {
-      erreurUrl.textContent = "";
-      inputImag.style.border = "2px solid green";
-    } else {
-      erreurUrl.textContent = "Url invalide.";
-      inputImag.style.border = "2px solid red ";
-    }
-  });
 }
 
 validerFormulaire()
@@ -342,6 +353,10 @@ validerFormulaire()
 
 conntainerParents.addEventListener("click", (e) => {
   const btnSupprimer = e.target.closest(".btn-supprimer");
+  console.log(btnSupprimer);
+  console.log(e.target);  
+  
+  
 
   if (btnSupprimer) {
     const cart = e.target.closest(".plant-card-item");
@@ -383,7 +398,7 @@ const statistique = () => {
     (acc, plant) => acc + plant.price * plant.quantity,
     0,
   );
-  totale.textContent = `${valeurTotal} HD`;
+  totale.textContent = `${valeurTotal} MAD`;
 };
 
 const remplirLeschampsModification = (id) => {
@@ -391,8 +406,10 @@ const remplirLeschampsModification = (id) => {
 
   if (!moudifcation) return;
 
-  idModification = moudifcation.id;
 
+
+
+  idModification = moudifcation.id;
 
 
   inputPrix.value = moudifcation.price;
@@ -408,27 +425,22 @@ const remplirLeschampsModification = (id) => {
   inputImag.disabled = true;
   Selectexposition.disabled = true;
   InputNeme.disabled = true;
+
+  
+
+ 
 };
 
 const enregistrerModification = () => {
   const plante = palnats.find((plant) => plant.id === idModification);
- 
+   
 
   if (!plante) return;
 
   
-  if (
- 
-    !regexquintite.test(quantite) ||
-    !regexprix.test(prix) 
-   ){
-    erreurChanps.textContent = "Veuillez remplir tous les champs obligatoires pour modifier la plante.";
-    erreurChanps.style.display = "block";
-    return;
 
-   }
 
-       plante.quantity = InputQuantite.value;
+  plante.quantity = InputQuantite.value;
   plante.price = inputPrix.value;
   plante.category = SelectCategorie.value;
 
@@ -452,7 +464,7 @@ const enregistrerModification = () => {
 
 btn.addEventListener("click", (e) => {
   e.preventDefault();
-
+  
   if (idModification !== null) {
     enregistrerModification();
     statistique();
@@ -472,6 +484,7 @@ const filtrerPlantes = () => {
     plante.name.toLowerCase().includes(nom),
   );
 
+  
 
  if(resultat.length === 0){
   acunProduit.textContent = "Aucune plante trouvée";
