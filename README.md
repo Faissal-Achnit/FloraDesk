@@ -1,8 +1,4 @@
 # FloraDesk
-<<<<<<< HEAD
-# FloraDesk
-=======
->>>>>>> faff6f0c3334ce3ad705c8508361c31d0c12e4db
 
 **Un gestionnaire d'inventaire de pépinière léger, avec météo en temps réel et conseils d'entretien, développé en HTML, CSS et JavaScript natifs.**
 
@@ -244,7 +240,6 @@ La liste des plantes est une grille de cartes responsive qui s'adapte à la larg
 <!-- VERIFY : précisez les breakpoints ou la technique CSS réellement utilisée dans style.css (Grid / Flexbox / media queries). -->
 
 
-
 ## Auteur
 
 **Faissal Achnit**
@@ -252,8 +247,4 @@ GitHub : [@Faissal-Achnit](https://github.com/Faissal-Achnit)
 
 ## Licence
 
-
 Aucune licence n'est actuellement définie pour ce projet.
-
-Aucune licence n'est actuellement définie pour ce projet.
-
