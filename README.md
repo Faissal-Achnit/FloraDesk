@@ -109,7 +109,7 @@ FloraDesk/
 │   └── style.css            # Styles de l'application
 ├── js/
 │   └── main.js              # Logique (état, rendu, API, événements)
-├── plants.json              # Données initiales de l'inventaire
+|   └──   plants.json              # Données initiales de l'inventaire
 ├── index.html               # Point d'entrée de l'application
 ├── .gitignore
 └── README.md
