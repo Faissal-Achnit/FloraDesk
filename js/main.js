@@ -353,8 +353,7 @@ validerFormulaire()
 
 conntainerParents.addEventListener("click", (e) => {
   const btnSupprimer = e.target.closest(".btn-supprimer");
-  console.log(btnSupprimer);
-  console.log(e.target);  
+
   
   
 
@@ -437,13 +436,23 @@ const enregistrerModification = () => {
 
   if (!plante) return;
 
-  
+ if (
+      !regexquintite.test(InputQuantite.value) ||
+      !regexprix.test(inputPrix.value)  ||
+      SelectCategorie.value === ""
+    ){
+      
+      return;
+
+    }
 
 
   plante.quantity = InputQuantite.value;
   plante.price = inputPrix.value;
   plante.category = SelectCategorie.value;
 
+    
+    
 
 
   idModification = null;
