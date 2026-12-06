@@ -185,6 +185,7 @@ const AfficherLESCarts = (palnats) => {
     const imag = document.createElement("img");
 
     imag.src = plante.image;
+    imag.alt = plante.imag;
 
     const conntainer = document.createElement("div");
 
@@ -360,8 +361,11 @@ conntainerParents.addEventListener("click", (e) => {
   if (btnSupprimer) {
     const cart = e.target.closest(".plant-card-item");
     const id = cart.dataset.id;
+  
+    if (confirm("Voulez-vous vraiment supprimer cet élément ?")) {
     supprimerPlantes(id);
     filtrerPlantes()
+  }
   }
 
   const btnModification = e.target.closest(".btn-modfier");
@@ -376,11 +380,10 @@ conntainerParents.addEventListener("click", (e) => {
 
 const supprimerPlantes = (id) => {
   palnats = palnats.filter((palnat) => palnat.id != id);
-  const confirmation = confirm("Voulez-vous vraiment supprimer cet élément ?");
-  if (confirmation) {
+ 
     AfficherLESCarts(palnats);
     statistique();
-  }
+  
 };
 
 const statistique = () => {
