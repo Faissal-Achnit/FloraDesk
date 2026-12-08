@@ -100,6 +100,9 @@ const closeDialog = () => {
   formulaireAjouter.reset();
 };
 
+
+
+
 const openDialog = () => {
   myDialog.showModal();
 };
@@ -125,6 +128,11 @@ async function recupererDonnee() {
   let data = await response.json();
 
   palnats = data.plants;
+  
+
+
+  
+  
 } catch (error){
   console.error(error.message);
   
@@ -140,12 +148,8 @@ async function init() {
 await recupererDonnee();
 await getData(inputRecherche.value)
 
-// if(!localStorage.getItem("plantes")){
-//   await recupererDonnee()
-//   localStorage.setItem("plantes", JSON.stringify(palnats))
-// } else { 
-//   palnats = JSON.parse(localStorage.getItem("plantes"));
-// }
+
+ 
 
 }
 init()
@@ -156,9 +160,15 @@ recharger.addEventListener("click", () => {
 })
 
 
+
+
 const AfficherLESCarts = (palnats) => {
+  
  nomberTotalPlantes.textContent = palnats.length  
 
+
+
+ 
   conntainerParents.replaceChildren();
 
   palnats.forEach((plante) => {
@@ -167,6 +177,8 @@ const AfficherLESCarts = (palnats) => {
     conntainerCarte.dataset.id = plante.id;
 
     
+  
+  
     
 
     const Dsipnible = document.createElement("small");
@@ -440,8 +452,8 @@ const enregistrerModification = () => {
   if (!plante) return;
 
  if (
-      !regexquintite.test(InputQuantite.value) ||
-      !regexprix.test(inputPrix.value)  ||
+      !regexquintite.test(Number(InputQuantite.value)) ||
+      !regexprix.test(Number(inputPrix.value))  ||
       SelectCategorie.value === ""
     ){
       
@@ -450,8 +462,8 @@ const enregistrerModification = () => {
     }
 
 
-  plante.quantity = InputQuantite.value;
-  plante.price = inputPrix.value;
+  plante.quantity = Number(InputQuantite.value);
+  plante.price = Number(inputPrix.value);
   plante.category = SelectCategorie.value;
 
     
@@ -568,6 +580,8 @@ async function getData(city){
     }
     
     const { latitude, longitude, name, country } = resulta[0];
+  
+    
     inputrechrech.style.color = "white";
      inputrechrech.style.fontSize = "20px";
     inputrechrech.textContent = `${name}, ${country}`;
